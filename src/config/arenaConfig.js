@@ -186,7 +186,7 @@ export const FAULT_COLOR = '#1f232a';
 
 export const DEFAULT_RULES = {
   matchDuration: 300,
-  goldenRushEnabled: false,
+  goldenRushEnabled: true,
   goldenRushSeconds: 30,
   goldenRushMultiplier: 2,
   wrongDepotPenalty: 0,
