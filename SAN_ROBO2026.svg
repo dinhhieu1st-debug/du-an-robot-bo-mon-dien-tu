@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#202a36"/><stop offset="1" stop-color="#0c121b"/></linearGradient>
+ <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#e1e4e8"/><stop offset="1" stop-color="#aeb5bd"/></linearGradient>
+ <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#68717c" stroke-opacity=".32" stroke-width="2"/></pattern>
+ <pattern id="hazard" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="24" fill="#f3bf2b"/><rect x="12" width="12" height="24" fill="#20252c"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-opacity=".3"/></filter>
+</defs>
+<rect width="1600" height="1200" fill="url(#bg)"/>
+<text x="800" y="70" fill="#f8fafc" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="42" letter-spacing="2">ROBO 2026 · SƠ ĐỒ SÂN THI ĐẤU</text>
+<text x="800" y="108" fill="#aab7c7" text-anchor="middle" font-family="Arial,sans-serif" font-size="20">2 ROBOT · 7 KHO C1–C7 · 32 KIỆN HÀNG</text>
+<!-- arena body -->
+<rect x="130" y="160" width="1340" height="900" rx="28" fill="#080d13" opacity=".75" filter="url(#shadow)"/>
+<rect x="150" y="175" width="1300" height="870" rx="14" fill="url(#floor)" stroke="#818891" stroke-width="12"/>
+<rect x="156" y="181" width="1288" height="858" fill="url(#grid)"/>
+<!-- collection hub -->
+<circle cx="800" cy="610" r="233" fill="#434a53" opacity=".95"/>
+<circle cx="800" cy="610" r="218" fill="#d5d9de" stroke="#e9b923" stroke-width="12" stroke-dasharray="25 15"/>
+<circle cx="800" cy="610" r="190" fill="#c2c8ce" stroke="#59616b" stroke-width="3"/>
+<circle cx="800" cy="610" r="100" fill="#e8ebee" stroke="#59616b" stroke-width="3" stroke-dasharray="12 9"/>
+<text x="800" y="559" text-anchor="middle" fill="#26313d" font-family="Arial,sans-serif" font-size="25" font-weight="800">VÙNG HÀNG TRUNG TÂM</text>
+<!-- mixed cargo -->
+<g filter="url(#shadow)" stroke="#fff" stroke-width="3">
+ <g fill="#d9342b"><rect x="671" y="449" width="43" height="39" rx="7"/><rect x="877" y="487" width="43" height="39" rx="7"/><rect x="643" y="584" width="43" height="39" rx="7"/><rect x="836" y="685" width="43" height="39" rx="7"/><rect x="710" y="740" width="43" height="39" rx="7"/></g>
+ <g fill="#e5be24"><rect x="753" y="420" width="43" height="39" rx="7"/><rect x="946" y="585" width="43" height="39" rx="7"/><rect x="891" y="738" width="43" height="39" rx="7"/><rect x="611" y="679" width="43" height="39" rx="7"/><rect x="800" y="778" width="43" height="39" rx="7"/></g>
+ <g fill="#389e46"><rect x="938" y="531" width="43" height="39" rx="7"/><rect x="757" y="497" width="43" height="39" rx="7"/><rect x="685" y="632" width="43" height="39" rx="7"/><rect x="846" y="573" width="43" height="39" rx="7"/><rect x="750" y="700" width="43" height="39" rx="7"/></g>
+ <g fill="#2a6ec9"><rect x="808" y="448" width="43" height="39" rx="7"/><rect x="925" y="652" width="43" height="39" rx="7"/><rect x="651" y="531" width="43" height="39" rx="7"/><rect x="781" y="741" width="43" height="39" rx="7"/><rect x="872" y="620" width="43" height="39" rx="7"/></g>
+ <g fill="#dc4688"><rect x="720" y="544" width="43" height="39" rx="7"/><rect x="887" y="548" width="43" height="39" rx="7"/><rect x="610" y="627" width="43" height="39" rx="7"/><rect x="803" y="650" width="43" height="39" rx="7"/><rect x="910" y="704" width="43" height="39" rx="7"/></g>
+ <g fill="#7e3cb5"><rect x="702" y="482" width="43" height="39" rx="7"/><rect x="950" y="706" width="43" height="39" rx="7"/><rect x="729" y="666" width="43" height="39" rx="7"/><rect x="833" y="526" width="43" height="39" rx="7"/><rect x="667" y="724" width="43" height="39" rx="7"/></g>
+</g>
+<!-- orange C1 pair always in the middle -->
+<g filter="url(#shadow)" stroke="#fff" stroke-width="5"><rect x="773" y="594" width="50" height="46" rx="9" fill="#eb7d23"/><rect x="824" y="594" width="50" height="46" rx="9" fill="#eb7d23"/></g>
+<!-- lanes -->
+<g fill="none" stroke-width="13" opacity=".72" stroke-linecap="round"><path d="M800 610Q800 350 800 220" stroke="#eb7d23"/><path d="M800 610Q570 375 376 220" stroke="#d9342b"/><path d="M800 610Q1030 375 1224 220" stroke="#e5be24"/><path d="M800 610Q1190 610 1374 610" stroke="#389e46"/><path d="M800 610Q1050 850 1190 1000" stroke="#2a6ec9"/><path d="M800 610Q550 850 410 1000" stroke="#7e3cb5"/><path d="M800 610Q410 610 226 610" stroke="#dc4688"/></g>
+<!-- depot bays and labels -->
+<g font-family="Arial,sans-serif" text-anchor="middle" font-weight="800" filter="url(#shadow)">
+ <g><rect x="710" y="184" width="180" height="94" rx="14" fill="#eb7d23" stroke="#fff" stroke-width="4"/><text x="800" y="226" fill="white" font-size="32">C1 · CAM</text><text x="800" y="255" fill="white" font-size="17">2 KIỆN</text></g>
+ <g><rect x="175" y="184" width="180" height="94" rx="14" fill="#d9342b" stroke="#fff" stroke-width="4"/><text x="265" y="226" fill="white" font-size="32">C2 · ĐỎ</text><text x="265" y="255" fill="white" font-size="17">5 KIỆN</text></g>
+ <g><rect x="1245" y="184" width="180" height="94" rx="14" fill="#e5be24" stroke="#fff" stroke-width="4"/><text x="1335" y="226" fill="#20252c" font-size="32">C3 · VÀNG</text><text x="1335" y="255" fill="#20252c" font-size="17">5 KIỆN</text></g>
+ <g><rect x="1344" y="560" width="95" height="100" rx="14" fill="#389e46" stroke="#fff" stroke-width="4"/><text x="1391" y="605" fill="white" font-size="27">C4</text><text x="1391" y="635" fill="white" font-size="15">XANH LÁ</text></g>
+ <g><rect x="1245" y="946" width="180" height="80" rx="14" fill="#2a6ec9" stroke="#fff" stroke-width="4"/><text x="1335" y="980" fill="white" font-size="30">C5 · XANH DƯƠNG</text><text x="1335" y="1008" fill="white" font-size="17">5 KIỆN</text></g>
+ <g><rect x="161" y="560" width="95" height="100" rx="14" fill="#dc4688" stroke="#fff" stroke-width="4"/><text x="208" y="605" fill="white" font-size="27">C6</text><text x="208" y="635" fill="white" font-size="15">HỒNG</text></g>
+ <g><rect x="175" y="946" width="180" height="80" rx="14" fill="#7e3cb5" stroke="#fff" stroke-width="4"/><text x="265" y="980" fill="white" font-size="30">C7 · TÍM</text><text x="265" y="1008" fill="white" font-size="17">5 KIỆN</text></g>
+</g>
+<!-- robots start bottom left/right -->
+<g filter="url(#shadow)" stroke-width="5"><g transform="translate(585 903)"><rect x="-48" y="-35" width="96" height="70" rx="18" fill="#edf4fa" stroke="#00b9d4"/><circle cx="-30" cy="-38" r="12" fill="#222"/><circle cx="30" cy="-38" r="12" fill="#222"/><circle cx="-30" cy="38" r="12" fill="#222"/><circle cx="30" cy="38" r="12" fill="#222"/><path d="M0 20V-16M0-16l-12 14M0-16l12 14" stroke="#00b9d4" stroke-width="7" fill="none"/><text x="0" y="8" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="#17212c">A</text></g><g transform="translate(1015 903)"><rect x="-48" y="-35" width="96" height="70" rx="18" fill="#262c36" stroke="#b8ff00"/><circle cx="-30" cy="-38" r="12" fill="#111"/><circle cx="30" cy="-38" r="12" fill="#111"/><circle cx="-30" cy="38" r="12" fill="#111"/><circle cx="30" cy="38" r="12" fill="#111"/><path d="M0 20V-16M0-16l-12 14M0-16l12 14" stroke="#b8ff00" stroke-width="7" fill="none"/><text x="0" y="8" text-anchor="middle" font-family="Arial" font-weight="900" font-size="22" fill="white">B</text></g></g>
+<text x="585" y="970" fill="#087c91" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700">ĐỘI A · XUẤT PHÁT</text><text x="1015" y="970" fill="#496800" text-anchor="middle" font-family="Arial" font-size="19" font-weight="700">ĐỘI B · XUẤT PHÁT</text>
+<!-- retry gate -->
+<rect x="702" y="1024" width="196" height="22" fill="url(#hazard)" stroke="#20252c" stroke-width="3"/><text x="800" y="1082" fill="#f4cf46" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="800">CỔNG RETRY · GIỮA CẠNH DƯỚI</text>
+<text x="800" y="1120" fill="#aab7c7" text-anchor="middle" font-family="Arial,sans-serif" font-size="16">C1: 2 kiện cam ở giữa · C2–C7: mỗi kho 5 kiện xáo trộn · Giao đúng: C1/C4/C6 +10đ, C2/C3/C5/C7 +15đ</text>
+<text x="800" y="1150" fill="#f4cf46" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700">Retry: tối đa 5 lần/đội, mỗi lần -10đ, trở về điểm xuất phát · Giao đủ 7 kho: thắng tuyệt đối</text>
+</svg>

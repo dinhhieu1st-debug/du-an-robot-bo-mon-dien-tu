@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROBO 2026 — Mô phỏng 3D Luật Thi Đấu Robot Tự Hành</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D Viewport & Floating Score Popups -->
+      <div id="canvas-container"></div>
+      <div id="popup-layer"></div>
+
+      <!-- Top Scoreboard HUD -->
+      <header class="hud-top">
+        <div class="team-card team-card--a">
+          <div class="team-card__meta">
+            <span class="team-dot team-dot--a"></span>
+            <div>
+              <div class="team-name">ĐỘI A — ALPHA</div>
+              <div class="team-sub">
+                Đã giao: <strong id="score-a-count">0</strong> kiện • Kho đúng:
+                <span id="combo-a-pips" class="combo-pips"></span>
+              </div>
+            </div>
+          </div>
+          <div class="team-score" id="score-a">0</div>
+        </div>
+
+        <div class="match-clock-card" id="clock-card">
+          <div class="match-title">ROBO 2026 • TRANH CHUNG 7 KHO C1–C7</div>
+          <div class="match-clock" id="match-clock">05:00</div>
+          <div class="match-badges">
+            <span class="badge badge--auto" id="phase-badge">100% TỰ HÀNH</span>
+            <span class="badge badge--cap">1 KIỆN / LƯỢT</span>
+            <span class="badge badge--cubes">Còn: <strong id="remaining-cubes">32</strong></span>
+          </div>
+        </div>
+
+        <div class="team-card team-card--b">
+          <div class="team-score" id="score-b">0</div>
+          <div class="team-card__meta team-card__meta--right">
+            <div>
+              <div class="team-name">ĐỘI B — BETA</div>
+              <div class="team-sub">
+                Kho đúng: <span id="combo-b-pips" class="combo-pips"></span> • Đã giao:
+                <strong id="score-b-count">0</strong> kiện
+              </div>
+            </div>
+            <span class="team-dot team-dot--b"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Left Collapsible Control Panel -->
+      <aside class="hud-panel hud-panel--left" id="panel-left">
+        <div class="panel-header">
+          <span>⚙️ ĐIỀU KHIỂN & CẤU HÌNH</span>
+          <button class="icon-btn" id="toggle-left-btn" title="Thu gọn / Mở rộng">◀</button>
+        </div>
+        <div class="panel-body">
+          <section class="panel-section">
+            <div class="section-label">Điều khiển trận đấu</div>
+            <div class="btn-row">
+              <button class="btn btn--primary" id="btn-play-pause">▶ Bắt đầu</button>
+              <button class="btn btn--secondary" id="btn-reset">↺ Chơi lại</button>
+            </div>
+            <div class="speed-row">
+              <span>Tốc độ:</span>
+              <div class="segmented" id="speed-group">
+                <button class="seg-btn" data-speed="0.5">0.5×</button>
+                <button class="seg-btn active" data-speed="1">1×</button>
+                <button class="seg-btn" data-speed="2">2×</button>
+                <button class="seg-btn" data-speed="4">4×</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-label">Góc nhìn Camera 3D</div>
+            <div class="chip-grid" id="camera-group">
+              <button class="chip-btn active" data-cam="isometric">Góc ảnh mẫu</button>
+              <button class="chip-btn" data-cam="topdown">Trên cao 2D</button>
+              <button class="chip-btn" data-cam="followA">Theo Đội A</button>
+              <button class="chip-btn" data-cam="followB">Theo Đội B</button>
+              <button class="chip-btn" data-cam="showcase">Xoay trình chiếu</button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-label">Lớp hiển thị Cảm biến</div>
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-lidar" checked />
+              <span>Tia LiDAR né vật cản</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-path" checked />
+              <span>Đường đi A* dự kiến</span>
+            </label>
+            <label class="toggle-row">
+              <input type="checkbox" id="chk-labels" checked />
+              <span>Nhãn trạng thái Robot</span>
+            </label>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-label">Chiến thuật AI Tự hành</div>
+            <div class="field-group">
+              <label for="strat-a">Đội A (Trắng / Cyan)</label>
+              <select id="strat-a"></select>
+            </div>
+            <div class="field-group">
+              <label for="strat-b">Đội B (Đen / Lime)</label>
+              <select id="strat-b"></select>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-label">Vật cản trên sân</div>
+            <div class="chip-grid" id="obs-preset-group">
+              <button class="chip-btn active" data-preset="standard">Tiêu chuẩn (6)</button>
+              <button class="chip-btn" data-preset="hard">Khó (10)</button>
+              <button class="chip-btn" data-preset="random">Ngẫu nhiên</button>
+              <button class="chip-btn" data-preset="clear">Không vật cản</button>
+            </div>
+            <button class="btn btn--outline full-width" id="btn-edit-obs">
+              🧱 Đặt / Xóa vật cản trên sân
+            </button>
+            <div class="hint-text" id="obs-edit-hint" hidden>
+              Click mặt sân để đặt vật cản mới, hoặc click vào vật cản có sẵn để xóa.
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-label">Tinh chỉnh Luật nhanh</div>
+            <div class="field-group">
+              <label for="rule-duration">Thời lượng trận</label>
+              <select id="rule-duration">
+                <option value="60">60 giây (Nhanh)</option>
+                <option value="120">120 giây (2 phút)</option>
+                <option value="180">180 giây (3 phút)</option>
+                <option value="300" selected>300 giây (5 phút chuẩn)</option>
+              </select>
+            </div>
+            <div class="rule-note">Giao sai kho: 0 điểm · Retry tối đa 5 lần/đội, mỗi lần -10 điểm.</div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Right Collapsible Referee & Scenario Panel -->
+      <aside class="hud-panel hud-panel--right" id="panel-right">
+        <div class="panel-header">
+          <button class="icon-btn" id="toggle-right-btn" title="Thu gọn / Mở rộng">▶</button>
+          <span>⚖️ TRỌNG TÀI & KỊCH BẢN</span>
+        </div>
+        <div class="panel-body">
+          <section class="panel-section">
+            <div class="section-label">Trạng thái Robot</div>
+            <div class="robot-status-card robot-status-card--a">
+              <div class="robot-status-top">
+                <strong>ĐỘI A</strong>
+                <button class="mini-btn" id="btn-retry-a" title="Dùng một lượt Retry và trở về vị trí xuất phát">Ép Retry</button>
+              </div>
+              <div class="robot-state-line" id="robot-a-state">Sẵn sàng</div>
+              <div class="robot-carry-line" id="robot-a-carry">Đang mang: Trống (0/1)</div>
+            </div>
+            <div class="robot-status-card robot-status-card--b">
+              <div class="robot-status-top">
+                <strong>ĐỘI B</strong>
+                <button class="mini-btn" id="btn-retry-b" title="Dùng một lượt Retry và trở về vị trí xuất phát">Ép Retry</button>
+              </div>
+              <div class="robot-state-line" id="robot-b-state">Sẵn sàng</div>
+              <div class="robot-carry-line" id="robot-b-carry">Đang mang: Trống (0/1)</div>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <div class="section-label">Kịch bản minh họa luật</div>
+            <div class="demo-list" id="demo-group">
+              <button class="demo-btn" data-demo="standard">🏁 Trận chuẩn 5 phút</button>
+              <button class="demo-btn" data-demo="obstacle_demo">🚧 Minh họa robot tránh vật cản</button>
+              <button class="demo-btn" data-demo="wrong_depot_demo">❌ Minh họa giao sai kho (0 điểm)</button>
+            </div>
+          </section>
+
+          <section class="panel-section panel-section--grow">
+            <div class="section-header-inline">
+              <span class="section-label">Nhật ký Trọng tài</span>
+              <button class="mini-btn" id="btn-open-rules">📖 Thể lệ</button>
+            </div>
+            <div class="referee-feed" id="referee-feed"></div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Bottom Quick Hint -->
+      <div class="hud-bottom-bar">
+        <span>Kéo chuột trái: Xoay 3D • Chuột phải: Di chuyển • Cuộn: Zoom • </span>
+        <button class="link-btn" id="btn-open-rules-bottom">Xem bảng tính điểm &amp; luật chi tiết</button>
+      </div>
+
+      <!-- Toast message -->
+      <div id="toast" class="toast" hidden></div>
+
+      <!-- Rulebook Modal -->
+      <div class="modal-backdrop" id="rules-modal" hidden>
+        <div class="modal">
+          <div class="modal-header">
+            <h2>📖 THỂ LỆ CHÍNH THỨC — ROBO 2026</h2>
+            <button class="icon-btn" id="close-rules-btn">✕</button>
+          </div>
+          <div class="modal-content">
+            <div class="rule-summary-grid">
+              <div class="rule-box">
+                <h3>1. Thể thức và bố trí</h3>
+                <ul>
+                  <li>Hai robot tự hành tranh chung hàng trong trận <strong>300 giây (5 phút)</strong>; mỗi lượt mang tối đa một kiện.</li>
+                  <li>Robot A xuất phát phía dưới bên trái; Robot B phía dưới bên phải. Retry đưa robot về vị trí xuất phát.</li>
+                  <li>Kho C1–C7: C1 Cam ở giữa cạnh trên; C2 Đỏ trên trái; C3 Vàng trên phải; C4 Xanh lá bên phải; C5 Xanh dương dưới phải; C6 Hồng bên trái; C7 Tím dưới trái.</li>
+                </ul>
+              </div>
+              <div class="rule-box">
+                <h3>2. Hàng hóa và điểm</h3>
+                <ul>
+                  <li>C1 có 2 kiện cam đặt giữa vùng hàng. Mỗi kho C2–C7 có 5 kiện màu tương ứng, xáo trộn ngẫu nhiên.</li>
+                  <li>Giao đúng C1, C4, C6: <strong>10 điểm</strong>; C2, C3, C5, C7: <strong>15 điểm</strong>.</li>
+                  <li>Giao sai kho: <strong>0 điểm</strong>.</li>
+                </ul>
+              </div>
+              <div class="rule-box">
+                <h3>3. Retry</h3>
+                <ul>
+                  <li>Khi kẹt quá 5 giây, kiện đang mang trở về vùng hàng và robot trở về vị trí xuất phát.</li>
+                  <li>Mỗi đội có tối đa <strong>5 lần Retry</strong>; mỗi lần trừ <strong>10 điểm</strong>.</li>
+                </ul>
+              </div>
+              <div class="rule-box">
+                <h3>4. Kết quả trận đấu</h3>
+                <ul>
+                  <li>Đội có tổng điểm cao hơn khi hết giờ thắng.</li>
+                  <li>Đội đầu tiên giao đúng ít nhất một kiện vào từng kho C1–C7 thắng tuyệt đối.</li>
+                  <li>Nếu hòa điểm: xét số kiện giao đúng nhiều hơn, tổng điểm Retry cao hơn, rồi thời điểm giao kiện đúng cuối cùng sớm hơn.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn--primary" id="close-rules-ok">Đã hiểu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- End of Match Summary Modal -->
+      <div class="modal-backdrop" id="summary-modal" hidden>
+        <div class="modal modal--wide">
+          <div class="modal-header">
+            <h2 id="summary-title">🏆 KẾT QUẢ TRẬN ĐẤU</h2>
+            <button class="icon-btn" id="close-summary-btn">✕</button>
+          </div>
+          <div class="modal-content">
+            <div class="summary-banner" id="summary-reason"></div>
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>Hạng mục</th>
+                  <th class="col-a">ĐỘI A — ALPHA</th>
+                  <th class="col-b">ĐỘI B — BETA</th>
+                </tr>
+              </thead>
+              <tbody id="summary-tbody"></tbody>
+            </table>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn--secondary" id="summary-close-only">Xem lại sân</button>
+            <button class="btn btn--primary" id="summary-rematch">↺ Đấu lại trận mới</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
